@@ -5,8 +5,8 @@ export class LoginPage {
     constructor(private page: Page) { }
 
     async login(username: string, password: string) {
-        await this.page.fill(loginPageLocators.usernameInput, username);
-        await this.page.fill(loginPageLocators.passwordInput, password);
+        await this.page.locator(loginPageLocators.usernameInput).fill(username);
+        await this.page.locator(loginPageLocators.passwordInput).fill(password);
         await this.page.click(loginPageLocators.loginButton);
 
     }

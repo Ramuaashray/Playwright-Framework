@@ -1,39 +1,27 @@
-import { expect, test } from "@playwright/test";
-import { ProductPage } from "../pages/ProductPage";
+import {test, expect} from "../fixtures/auth-fixture";
 import { BASE_URL, USERNAME, PASSWORD } from "../utils/envConfig";
-import { LoginPage } from "../pages/LoginPage";
 import { prodcutPageLocators } from "../locators/ProductPageLocators";
 import { productsTocart } from "../test.data/products";
-import {CartPage} from "../pages/CartPage"
-
 
 test.describe("Cart page validition", () => {
-    let logiPage: LoginPage;
-    let productPage: ProductPage;
-    let cartPage : CartPage;
 
-    test.beforeEach(async ({ page }) => {
-        const loginPage = new LoginPage(page);
-        productPage = new ProductPage(page);
-        cartPage = new CartPage(page);
+    test.beforeEach(async ({page}) => {
         await page.goto(BASE_URL);
-        await loginPage.login(USERNAME, PASSWORD);
-        expect(page).toHaveURL(BASE_URL);
     })
 
-    test("Validate cart page and UI Elements", async ({page})=> 
+    test("Validate cart page and UI Elements", async ({page,productPage,cartPage})=> 
     {
         await productPage.addToCartFristProduct();
         await productPage.clickCartPagelink();
         await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
         const ui = await cartPage.getCartPageElements();
-        await expect((await ui).carTitle).toBeVisible();
-        await expect((await ui).checkout).toBeVisible();
-        await expect((await ui).shoppingCart).toBeVisible();
+        await expect((ui).carTitle).toBeVisible();
+        await expect((ui).checkout).toBeVisible();
+        await expect((ui).shoppingCart).toBeVisible();
 
 
     })
-    test("Validate continue shopping functionality", async ({page})=> 
+    test("Validate continue shopping functionality", async ({page,productPage, cartPage})=> 
     {
         await productPage.addToCartFristProduct();
         await productPage.clickCartPagelink();
@@ -42,7 +30,7 @@ test.describe("Cart page validition", () => {
         await expect(page.locator(prodcutPageLocators.removebtnproductPage)).toBeVisible();
         
     })
-    test("Validate frist product in cart page", async ({page})=> 
+    test("Validate frist product in cart page", async ({productPage,cartPage})=> 
     {
         const fristproduct = await productPage.getFristproductdetails();
         await productPage.addToCartFristProduct();
@@ -52,7 +40,7 @@ test.describe("Cart page validition", () => {
     
         
     })
-    test("Validate all products added in cart page", async ({page})=> 
+    test("Validate all products added in cart page", async ({productPage,cartPage})=> 
     {
         const allProductsDetails =await productPage.getAllproductsdetaisl();
         await productPage.addToCartAllProducts();
@@ -62,7 +50,7 @@ test.describe("Cart page validition", () => {
 
         
     })
-    test("Validate specific products in cart page", async ({page})=> 
+    test("Validate specific products in cart page", async ({productPage,cartPage})=> 
     {
         const sepecificProductdetails= await productPage.getSpecificproductdetails(productsTocart);
         await productPage.addspecificProductsToCart(productsTocart);
@@ -72,7 +60,7 @@ test.describe("Cart page validition", () => {
 
         
     })
-    test("Validate remove product functionality", async ({page})=> 
+    test("Validate remove product functionality", async ({productPage,cartPage})=> 
     {
         await productPage.addToCartAllProducts();
         await productPage.clickCartPagelink();
@@ -82,9 +70,6 @@ test.describe("Cart page validition", () => {
         const updatedproducts = await cartPage.getProducts();
         expect(updatedproducts.length).toBe(intialProducts.length-1)    
     })
-
-
-
 
 
 })

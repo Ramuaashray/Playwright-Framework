@@ -1,32 +1,20 @@
-import { expect, test } from "@playwright/test";
-import { ProductPage } from "../pages/ProductPage";
 import { BASE_URL, USERNAME, PASSWORD } from "../utils/envConfig";
-import { LoginPage } from "../pages/LoginPage";
-import {CartPage} from "../pages/CartPage"
-import {CheckoutPage} from "../pages/CheckoutPage"
 import {checkoutData} from "../test.data/checkoutData"
+import {test, expect} from "../fixtures/auth-fixture";
 
 test.describe("Checkout  page validition", () => {
-    let logiPage: LoginPage;
-    let productPage: ProductPage;
-    let cartPage : CartPage;
-    let checkoutPage : CheckoutPage;
 
-    test.beforeEach(async ({ page }) => {
-        const loginPage = new LoginPage(page);
-        productPage = new ProductPage(page);
-        cartPage = new CartPage(page);
-        checkoutPage = new CheckoutPage(page);
-
+    test.beforeEach(async ({ page,productPage }) => {
+     
         await page.goto(BASE_URL);
-        await loginPage.login(USERNAME, PASSWORD);
+        //await loginPage.login(USERNAME, PASSWORD);
         expect(page).toHaveURL(BASE_URL);
         await productPage.addToCartFristProduct();
         await productPage.clickCartPagelink();
         //await cartPage.clickCheckoutbutton();
     })
 
-    test("Validation Checkout Page UI Elements", async ({page})=>
+    test("Validation Checkout Page UI Elements", async ({page,cartPage,checkoutPage})=>
     {
         await cartPage.clickCheckoutbutton();
         expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
@@ -36,7 +24,7 @@ test.describe("Checkout  page validition", () => {
         await expect(elments.continue).toBeVisible();
 
     })
-    test("Validation cancel button functionality", async ({page})=>
+    test("Validation cancel button functionality", async ({page,cartPage, checkoutPage})=>
     {
         await cartPage.clickCheckoutbutton();
         await checkoutPage.clickCancel();
@@ -44,14 +32,14 @@ test.describe("Checkout  page validition", () => {
 
 
     })
-    test("Validation Countinue button", async ({page})=>
+    test("Validation Countinue button", async ({page, cartPage, checkoutPage })=>
     {
         await cartPage.clickCheckoutbutton();
         await checkoutPage.fillCheckoutDetails(checkoutData.fristname,checkoutData.lastname,checkoutData.postalcode);
         await checkoutPage.clickonContinue();
         await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html");
     })
-    test("Validate error when clicking continue button error msg with no data", async({page})=>
+    test("Validate error when clicking continue button error msg with no data", async({page,cartPage, checkoutPage})=>
     {
         await cartPage.clickCheckoutbutton();
         await checkoutPage.clickonContinue();

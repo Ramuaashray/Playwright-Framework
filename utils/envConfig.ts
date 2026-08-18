@@ -1,5 +1,10 @@
 
+import dotenv from 'dotenv';
 
-export const BASE_URL = "https://www.saucedemo.com/inventory.html";
-export const USERNAME = "standard_user";
-export const PASSWORD = "secret_sauce";
+// Load .env file and override existing environment variables
+dotenv.config({ override: true });
+
+export const BASE_URL = process.env.BASE_URL ?? ''
+export const LOGIN_URL = process.env.LOGIN_URL ?? ''
+export const USERNAME = process.env.USERNAME ?? ''
+export const PASSWORD = process.env.PASSWORD ?? ''  

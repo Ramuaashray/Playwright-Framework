@@ -1,7 +1,7 @@
-import { BASE_URL, USERNAME, PASSWORD } from "../utils/envConfig";
-import {checkoutData} from "../test.data/checkoutData"
-import { productsTocart } from "../test.data/products";
-import {test, expect} from "../fixtures/auth-fixture";
+import { BASE_URL, USERNAME, PASSWORD } from "../../utils/envConfig";
+import {checkoutData} from "../../test.data/checkoutData"
+import { productsTocart } from "../../test.data/products";
+import {test, expect} from "../../fixtures/auth-fixture";
 
 
 test.describe("Checkout Overview page validition", () => {
@@ -10,7 +10,7 @@ test.describe("Checkout Overview page validition", () => {
         
         await page.goto(BASE_URL);
         //await loginPage.login(USERNAME, PASSWORD);
-        expect(page).toHaveURL(BASE_URL);
+        await expect(page).toHaveURL(BASE_URL);
         //await productPage.addToCartFristProduct();
         await productPage.addspecificProductsToCart(productsTocart);
         await productPage.clickCartPagelink();
@@ -36,7 +36,14 @@ test.describe("Checkout Overview page validition", () => {
         await expect(page).toHaveURL("https://www.saucedemo.com/checkout-complete.html");
         await finalPage.clickOnBackHomeBtn();
         await productPage.validateAllproductDisplayed();
+        await expect(page).toHaveURL(BASE_URL);
     })
+
+    test("keeps the order confirmation after refresh", async ({ page, finalPage }) => {
+        await page.reload();
+        await expect(page).toHaveURL(/checkout-complete\.html/);
+        await expect((await finalPage.getSuccessMsg())).toBe("Thank you for your order!");
+    });
         
 
     })

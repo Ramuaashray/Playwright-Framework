@@ -14,5 +14,6 @@ export const prodcutPageLocators =
     filterPriceHightToLow:"option[value='hilo']",
     cartLinkbutton : ".shopping_cart_link",
     removebtnproductPage:".btn.btn_secondary.btn_small.btn_inventory",
+    cartBadge : ".shopping_cart_badge",
 
 }

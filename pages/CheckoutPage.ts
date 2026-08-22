@@ -1,5 +1,4 @@
 import { checkoutPageLocators } from "../locators/CheckoutPageLocators";
-import { checkoutData} from "../test.data/checkoutData";
 import {Page} from "@playwright/test"
 
 export class CheckoutPage

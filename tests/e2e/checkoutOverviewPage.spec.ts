@@ -1,7 +1,7 @@
-import { BASE_URL, USERNAME, PASSWORD } from "../utils/envConfig";
-import {test, expect} from "../fixtures/auth-fixture";
-import { productsTocart } from "../test.data/products";
-import {checkoutData} from "../test.data/checkoutData"
+import { BASE_URL, USERNAME, PASSWORD } from "../../utils/envConfig";
+import {test, expect} from "../../fixtures/auth-fixture";
+import { productsTocart } from "../../test.data/products";
+import {checkoutData} from "../../test.data/checkoutData"
 
 
 
@@ -12,7 +12,7 @@ test.describe("Checkout Overview page validition", () => {
       
         await page.goto(BASE_URL);
         //await loginPage.login(USERNAME, PASSWORD);
-        expect(page).toHaveURL(BASE_URL);
+        await expect(page).toHaveURL(BASE_URL);
         //await productPage.addToCartFristProduct();
         await productPage.addspecificProductsToCart(productsTocart);
         await productPage.clickCartPagelink();
@@ -45,7 +45,7 @@ test.describe("Checkout Overview page validition", () => {
         const tax = await checkoutOverviewPage.getTax();
         const finalTotal = await checkoutOverviewPage.getTotal();
         const expectedFinaltotal = itamTotal+tax;
-        expect(finalTotal).toBe(expectedFinaltotal);
+        expect(finalTotal).toBeCloseTo(expectedFinaltotal, 2);
 
     })
 

@@ -1,7 +1,8 @@
-import {test, expect} from "../fixtures/auth-fixture";
-import { BASE_URL, USERNAME, PASSWORD } from "../utils/envConfig";
-import { prodcutPageLocators } from "../locators/ProductPageLocators";
-import { productsTocart } from "../test.data/products";
+import {test, expect} from "../../fixtures/auth-fixture";
+import { BASE_URL, USERNAME, PASSWORD } from "../../utils/envConfig";
+import { prodcutPageLocators } from "../../locators/ProductPageLocators";
+import { cartPagelocators } from "../../locators/CartPageLocators";
+import { productsTocart } from "../../test.data/products";
 
 test.describe("Cart page validition", () => {
 
@@ -69,6 +70,30 @@ test.describe("Cart page validition", () => {
         await cartPage.removeFristProduct();
         const updatedproducts = await cartPage.getProducts();
         expect(updatedproducts.length).toBe(intialProducts.length-1)    
+    })
+
+    test("removes the only item and clears the cart badge", async ({page, productPage, cartPage}) => {
+        await productPage.addToCartFristProduct();
+        await productPage.clickCartPagelink();
+        await cartPage.removeFristProduct();
+        await expect(page.locator(cartPagelocators.cartItem)).toHaveCount(0);
+        await expect(page.locator(cartPagelocators.cartBadge)).toHaveCount(0);
+    })
+
+    test("shows an empty cart without product rows", async ({page, productPage, cartPage}) => {
+        await productPage.clickCartPagelink();
+        await expect(page).toHaveURL(/cart\.html/);
+        await expect(page.locator(cartPagelocators.cartItem)).toHaveCount(0);
+        await expect(page.locator(cartPagelocators.checkoutbtn)).toBeVisible();
+        await expect(page.locator(cartPagelocators.continueShoppingbtn)).toBeVisible();
+    })
+
+    test("requires checkout details from an empty cart checkout page", async ({page, productPage, cartPage}) => {
+        await productPage.clickCartPagelink();
+        await cartPage.clickCheckoutbutton();
+        await expect(page).toHaveURL(/checkout-step-one\.html/);
+        await page.locator(cartPagelocators.checkoutContinueButton).click();
+        await expect(page.locator(cartPagelocators.errorMessage)).toHaveText("Error: First Name is required");
     })
 
 
